@@ -1,4 +1,4 @@
-# Asia Trade Intelligence
+# Trade Intelligence
 
 Explore merchandise trade between India, China and ASEAN using Python, Streamlit, Pandas, Apache ECharts and the existing blueprint components. All live amounts are current US dollars from UN Comtrade. Corridor views use HS TOTAL and the Finder uses individual HS6 products.
 
