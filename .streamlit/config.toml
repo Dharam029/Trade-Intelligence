@@ -1,0 +1,82 @@
+# Warm off-white architectural blueprint theme.
+# Soft #F4F2EC drafting-paper canvas, gentle #FCFBF8 rounded cards, #DFDDD4 hairlines,
+# crisp single-hue #2E6FFF blueprint blue ramp, Plus Jakarta Sans & JetBrains Mono.
+
+[theme]
+base = "light"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "0.84rem"
+headingFontSizes = ["26px", "20px", "16px", "15px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 600
+baseRadius = "12px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "3rem"
+
+# Warm off-white drafting paper surfaces
+primaryColor = "#2E6FFF"
+backgroundColor = "#F4F2EC"
+secondaryBackgroundColor = "#FCFBF8"
+codeBackgroundColor = "#ECEAE3"
+textColor = "#121417"
+linkColor = "#1D47C8"
+borderColor = "#DFDDD4"
+codeTextColor = "#121417"
+
+# Restrained semantic palette + single-hue blue ramp
+blueColor = "#2E6FFF"
+greenColor = "#16834A"
+greenBackgroundColor = "#E6F5EC"
+greenTextColor = "#16834A"
+grayColor = "#52565E"
+orangeColor = "#3D6EF5"
+yellowColor = "#7C9FFF"
+redColor = "#B91C1C"
+violetColor = "#1D47C8"
+
+chartCategoricalColors = [
+    "#1D47C8",
+    "#3D6EF5",
+    "#7C9FFF",
+    "#B2C7FF",
+    "#DBE5FF",
+    "#7D828C",
+]
+chartSequentialColors = [
+    "#EEF3FF",
+    "#DBE5FF",
+    "#C7D6FF",
+    "#B2C7FF",
+    "#96B2FF",
+    "#7C9FFF",
+    "#5D87FA",
+    "#3D6EF5",
+    "#2E6FFF",
+    "#1D47C8",
+]
+dataframeBorderColor = "#DFDDD4"
+dataframeHeaderBackgroundColor = "#EFECE4"
+dataframeHeaderTextColor = "#52565E"
+
+[theme.sidebar]
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+backgroundColor = "#EFECE4"
+secondaryBackgroundColor = "#FCFBF8"
+codeBackgroundColor = "#E5E2D9"
+textColor = "#121417"
+borderColor = "#DFDDD4"
+primaryColor = "#2E6FFF"
+linkColor = "#1D47C8"
+
+[client]
+toolbarMode = "minimal"

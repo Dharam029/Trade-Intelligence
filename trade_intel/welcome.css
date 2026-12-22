@@ -1,0 +1,99 @@
+/* Size the outer Streamlit panel. The inner dialog fills it at every width. */
+[data-testid="stDialog"]:has(.ati-intro) {
+  background: radial-gradient(ellipse at 50% 42%, #f4f2eced, #d7e0dcf5);
+  padding: 14px 0 !important;
+  overscroll-behavior: contain;
+}
+[data-testid="stDialog"]:has(.ati-intro) > div:has([role="dialog"]) {
+  width: clamp(840px, 60vw, 1060px) !important;
+  max-width: calc(100% - 28px) !important;
+  min-width: 0 !important;
+  flex: none;
+  margin: auto !important;
+  background: #fcfbf8;
+  box-shadow: 0 24px 70px #0c293522, 0 4px 10px #0c29350d;
+  border: 1px solid #fff;
+  animation: ati-enter .3s ease-out;
+}
+[role="dialog"]:has(.ati-intro) {background:#fcfbf8; width:100%; box-sizing:border-box}
+[role="dialog"]:has(.ati-intro) > button[aria-label] {
+  border-radius:50%; background:#f0f0eb; color:#243b49; min-height:32px; min-width:32px;
+}
+[role="dialog"]:has(.ati-intro) > button[aria-label]:hover {background:#e0e9ee}
+[role="dialog"]:has(.ati-intro) button:focus-visible {outline:3px solid #2e6fff;outline-offset:2px}
+.st-key-ati_banner {
+  --disc:136px;
+  --anchor:19%;
+  position:relative; isolation:isolate; overflow:hidden; border-radius:18px;
+  background:radial-gradient(ellipse 65% 185% at 100% 100%,#197967,transparent 80%),
+             linear-gradient(112deg,#082745,#134968);
+}
+.st-key-ati_banner::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:repeating-radial-gradient(circle at calc(100% - var(--anchor)) 50%,transparent 0 32px,#cee9e626 33px,transparent 34px);
+  mask-image:linear-gradient(90deg,transparent 30%,black);
+}
+.st-key-ati_banner [data-testid="stElementContainer"]:has([data-testid="stImage"]) {
+  position:absolute!important; right:var(--anchor); top:50%; transform:translate(50%,-50%);
+  width:var(--disc)!important; height:var(--disc)!important; display:grid;place-items:center;
+  border-radius:50%;background:#fcfbf6;box-shadow:0 0 0 6px #ffffff1f,0 0 0 7px #f0da9b88;
+  pointer-events:none;
+}
+.st-key-ati_banner [data-testid="stElementContainer"]:has([data-testid="stImage"])::after {
+  content:""; position:absolute;inset:-17px;border:1px dashed #ffe5a595;
+  border-radius:50%;animation:ati-orbit 1.6s ease-out;
+}
+.st-key-ati_banner [data-testid="stImage"], .st-key-ati_banner [data-testid="stImage"] img {
+  width:calc(var(--disc) * .84)!important; height:calc(var(--disc) * .84)!important;
+  max-width:100%!important;object-fit:contain;
+}
+.st-key-ati_banner [data-testid="stImage"] img {animation:ati-compass .65s ease-out}
+.st-key-ati_banner [data-testid="stElementToolbar"] {display:none}
+.ati-intro {
+  box-sizing:border-box; padding:26px 0 26px clamp(24px,2.2vw,38px);width:64%;color:white;
+  min-height:182px;display:flex;flex-direction:column;justify-content:center;
+}
+.ati-intro small {font-size:11px;letter-spacing:.14em;color:#f4d28c;font-weight:700}
+.ati-intro strong {font-size:clamp(26px,2.1vw,36px);line-height:1.16;letter-spacing:-.032em;margin:10px 0;text-wrap:balance}
+.ati-intro span {font-size:15px;color:#e0f0f7;line-height:1.5;max-width:54ch;text-wrap:pretty}
+.ati-how {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:5px 2px 20px}
+.ati-how section {font-size:15px;color:#414f5b;line-height:1.5;animation:ati-enter .34s ease-out both;text-wrap:pretty}
+.ati-how section:nth-child(2){animation-delay:.05s}
+.ati-how section:nth-child(3){animation-delay:.1s}
+.ati-how b {display:block;font-size:17px;line-height:1.3;color:#103650;margin:9px 0 6px}
+.ati-how i {display:flex;align-items:center;gap:10px;font:600 13px monospace;color:#147060}
+.ati-how i::after{content:"";flex:1;background:#d9e1db;height:1px}
+.ati-wait {display:flex;align-items:center;gap:14px;padding:13px 18px;background:#ebf3f1;color:#224741;border-radius:12px;font-size:14px;line-height:1.5}
+.ati-wait::before {content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#218274;box-shadow:0 0 0 4px #21827422}
+.st-key-welcome_enter button {min-height:46px;border-radius:11px;font-weight:600}
+@keyframes ati-enter {from{opacity:.45;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes ati-compass {from{transform:rotate(-10deg) scale(.94)}to{transform:rotate(0deg) scale(1)}}
+@keyframes ati-orbit {from{transform:rotate(-50deg)}to{transform:rotate(0deg)}}
+@media(max-height:760px) and (min-width:721px) {
+ .st-key-ati_banner{--disc:108px}
+ .ati-intro{min-height:145px;padding-block:16px}
+ .ati-how{margin:0 0 12px}.ati-how section{font-size:14px}
+ .ati-wait{padding-block:9px}
+}
+@media(max-width:720px){
+ .st-key-ati_banner{--disc:clamp(52px,17vw,96px);--anchor:18%}
+ .ati-how{grid-template-columns:1fr;gap:12px;margin:0 0 14px}
+ .ati-how section{padding-left:32px;position:relative;font-size:14px}
+ .ati-how i{position:absolute;top:3px;left:0}.ati-how i::after{display:none}
+ .ati-how b{margin:0 0 2px;font-size:16px}
+ .ati-intro{padding:16px 0 16px 16px;width:64%;min-height:137px}
+ .ati-intro strong{font-size:clamp(20px,4.4vw,26px)}.ati-intro span,.ati-wait{font-size:13px}
+ .ati-intro small{font-size:9px;letter-spacing:.06em}
+ .st-key-ati_banner [data-testid="stElementContainer"]:has([data-testid="stImage"])::after{inset:-10px}
+ .st-key-intro_language button {min-width:0!important;padding-inline:4px!important}
+ .st-key-intro_language button p{font-size:13px;white-space:nowrap}
+}
+@media(max-width:420px){
+ [role="dialog"]:has(.ati-intro) h2 {font-size:17px!important;max-width:calc(100% - 32px)}
+ .ati-intro span{font-size:12px}
+ .ati-wait{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-testid="stDialog"]:has(.ati-intro) > div,.st-key-ati_banner [data-testid="stImage"] img,
+ .st-key-ati_banner [data-testid="stElementContainer"]:has([data-testid="stImage"])::after,.ati-how section{animation:none!important}
+}
