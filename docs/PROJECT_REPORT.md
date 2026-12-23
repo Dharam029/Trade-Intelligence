@@ -69,7 +69,7 @@ Supply Chain Intelligence adds a seventh page using the same Streamlit app, prod
 
 ## Verification and limits
 
-99 Python tests and five JavaScript motion tests passed. Streamlit tests covered scenario changes in all three languages, a partial real API excerpt, missing observations and simulated rate limiting. The source responses were checked independently. The earlier release check covered eight pages on desktop and mobile. Live end-to-end subscription requests and actual rate-limit timing remain unverified. The strategy brief was checked through automated tests. Printed pagination remains unverified.
+103 Python tests and five JavaScript motion tests passed. Streamlit tests covered scenario changes in all three languages, a partial real API excerpt, missing observations and simulated rate limiting. The source responses were checked independently. The earlier release check covered eight pages on desktop and mobile. Live end-to-end subscription requests and actual rate-limit timing remain unverified. The strategy brief was checked through automated tests. Printed pagination remains unverified.
 
 ## Sources
 
