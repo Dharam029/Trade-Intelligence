@@ -6,6 +6,7 @@ from math import isfinite
 
 import streamlit as st
 
+from trade_intel.cases import UN_NOTE, note490, tea_summary, tea_title, unit
 from trade_intel.constants import ECONOMY_NAMES
 from trade_intel.language import LANGUAGES, t, tr
 from trade_intel.market import SUPPLIERS, dependency
@@ -65,32 +66,20 @@ def brief(
     ]
     add = html.append
     if tea_case(exporter, hs, markets):
-        size = "≤ 3 kg" if hs == "090230" else "&gt; 3 kg"
-        add(
-            "<h2>"
-            + tr("Assam tea case", "阿萨姆茶案例", "阿薩姆茶案例")
-            + " · "
-            + size
-            + "</h2>"
-        )
-        add(
-            tr(
-                "An Assam producer is comparing destinations for black or partly fermented tea. Importers report India-wide trade. These figures cannot identify Assam origin, local retail prices or demand for a particular brand.",
-                "阿萨姆茶商比较红茶或部分发酵茶的出口市场。进口数据覆盖全印度，无法识别阿萨姆产地、当地零售价或具体品牌需求。",
-                "阿薩姆茶商比較紅茶或部分發酵茶的出口市場。進口資料涵蓋全印度，無法識別阿薩姆產地、當地零售價或具體品牌需求。",
+        add(tea_summary())
+        if notes.strip():
+            add(
+                "<aside>"
+                + tr(
+                    "Assam retail notes · user supplied, unverified",
+                    "阿萨姆零售记录 · 用户提供，未经核实",
+                    "阿薩姆零售記錄 · 使用者提供，未經核實",
+                )
+                + "\n"
+                + escape(notes.strip() or t("Unknown"))
+                + "</aside>"
             )
-        )
-        add(
-            "<aside>"
-            + tr(
-                "Assam retail notes · user supplied, unverified",
-                "阿萨姆零售记录 · 用户提供，未经核实",
-                "阿薩姆零售記錄 · 使用者提供，未經核實",
-            )
-            + "\n"
-            + escape(notes.strip() or t("Unknown"))
-            + "</aside>"
-        )
+        add(f"<h2>{t(kind)} / HS {hs} / {span(current)}</h2>")
     world = tr("World imports", "全球进口额", "全球進口額")
     share = tr("Exporter share", "出口国占比", "出口國佔比")
     add('<div class="chart">')
@@ -191,12 +180,25 @@ def brief(
         )
         + "</p>"
     )
+    if any(490 in d["values"] for d in batches.values()):
+        add(f'<p><small>{note490()} <a href="{UN_NOTE}">UN Comtrade</a></small></p>')
     for r in results:
+
+        def supplier_label(c, v, r=r):
+            label = f"{name(c)} {fmt(v)}"
+            if tea_case(exporter, hs, markets):
+                label += (
+                    " USD ("
+                    + unit([batches[r["market"], p] for p in current], c)
+                    + " USD/kg)"
+                )
+            return label
+
         add(
             "<p><b>"
             + name(r["market"])
             + "</b> · "
-            + (" · ".join(f"{name(c)} {fmt(v)}" for c, v in r["top"]) or t("Unknown"))
+            + (" · ".join(supplier_label(c, v) for c, v in r["top"]) or t("Unknown"))
             + "</p>"
         )
     add(
@@ -331,6 +333,7 @@ def report_controls(results, batches, exporter, hs, kind, current, prior, source
     )
     notes = ""
     if tea_case(exporter, hs, markets):
+        st.markdown("**" + tea_title() + "**")
         notes = st.text_area(
             tr(
                 "Assam retail observations (optional) · Include location, date, pack size, price, currency and source. India-wide totals stay separate.",

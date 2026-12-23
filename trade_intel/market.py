@@ -50,6 +50,12 @@ def saved_batches(hs):
     return {
         (market, period): {
             "values": {int(code): value for code, value in vals.items()},
+            "kg": {
+                int(k): v
+                for k, v in TEA["verified_net_kg_2025"][hs][str(market)].items()
+            }
+            if period == 2025
+            else {},
             "count": count,
             "retrieved": TEA["retrieved"],
             "released": None,
@@ -70,6 +76,13 @@ def batch(result, released=None):
     }
     return {
         "values": values,
+        "kg": {
+            int(r["partnerCode"]): r["netWgt"]
+            for r in result["records"]
+            if r.get("isNetWgtEstimated") is False
+            and r.get("netWgt")
+            and r.get("partnerCode") is not None
+        },
         "count": len(df),
         "retrieved": result["retrieved_at"],
         "released": released,
@@ -112,7 +125,8 @@ def market_metrics(batches, markets, exporter, current, previous):
         world, origin = total(now, 0), total(now, exporter)
         base, prior_origin = total(prior, 0), total(prior, exporter)
         candidates = {
-            code for code in set().union(*(r.keys() for r in now))
+            code
+            for code in set().union(*(r.keys() for r in now))
             if named(code, market)
         }
         eligible = [(c, total(now, c)) for c in candidates]

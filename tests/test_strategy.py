@@ -28,7 +28,7 @@ def test_brief(hs):
     assert "&lt;script&gt;" in page and "<script>" not in page
     assert "Assam" in page and "India-wide" in page and page.count("<figure>") == 2
     assert "<th>HHI</th><td>Unknown</td>" in page
-    assert page.count("cmdCode=" + hs) == 4
+    assert page.count("cmdCode=" + hs + "&amp;flowCode") == 4
     if hs == "090230":
         assert "48,587.00" in page and "9.22%" in page
 
@@ -71,3 +71,52 @@ def test_cost_handoff(lang):
     assert not at.exception and len(at.get("download_button")) >= 2
     at.selectbox(key="finder_product_saved").set_value("090240").run()
     assert not at.exception and not any(c.value for c in at.checkbox)
+
+
+def test_tea_evidence():
+    from trade_intel.cases import unit
+
+    data = saved_batches("090230")
+    rows = compare(data, (156, 702), 699, (2025,), (2024,))
+    page = brief(
+        rows, data, 699, "090230", "Annual", (2025,), (2024,), "fixture", 25, "  "
+    )
+    for phrase in [
+        "Indian Tea: Implications for an Assam Producer",
+        "090240",
+        "33.22%",
+        "9.22%",
+        "Profitability is untested",
+        "re-export",
+        "Other Asia, nes",
+        "10.92",
+        "6.87",
+        "3.05",
+        "2.64",
+    ]:
+        assert phrase in page
+    assert "Assam retail notes" not in page
+    assert unit([data[156, 2025]], 0) == "Unknown"
+    assert unit([data[156, 2025], data[156, 2024]], 699) == "Unknown"
+
+
+@pytest.mark.parametrize(
+    "flag,expected", [(False, "5.00"), (True, "Unknown"), (None, "Unknown")]
+)
+def test_weight_flags(flag, expected):
+    from trade_intel.cases import unit
+    from trade_intel.market import batch
+
+    row = {
+        "period": "2025",
+        "reporterCode": 156,
+        "partnerCode": 699,
+        "cmdCode": "090230",
+        "flowCode": "M",
+        "primaryValue": 100,
+        "netWgt": 20,
+        "isNetWgtEstimated": flag,
+    }
+    assert (
+        unit([batch({"records": [row], "retrieved_at": "2026-12-23"})], 699) == expected
+    )

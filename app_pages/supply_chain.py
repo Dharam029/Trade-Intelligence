@@ -9,6 +9,7 @@ from trade_intel import supply as sc
 from trade_intel import ui_state
 from trade_intel.analytics import format_usd_compact
 from trade_intel.blueprint_ui import render_blueprint_dashboard
+from trade_intel.cases import UN_NOTE, note490
 from trade_intel.comtrade_client import ComtradeError, ComtradeRateLimitError
 from trade_intel.constants import (
     ECONOMY_NAMES,
@@ -206,6 +207,10 @@ st.caption(
         "HHI 為全部來源佔比（百分數）的平方和，含本國和亞洲其他未列明地區等合併項。合併項可能高估集中度。圖表和情境僅列具名外國經濟體。",
     )
 )
+
+
+if 490 in now.values or 490 in old.values:
+    st.caption(note490() + f" [UN Comtrade]({UN_NOTE})")
 
 
 @st.fragment

@@ -145,3 +145,7 @@ The eight pages are Overview, Explorer, ASEAN partners, Mirror check, Market Opp
 
 This archive contains source, sample data, tests and documentation. It has not been published.
 
+
+## Indian Tea: Implications for an Assam Producer
+
+Open either saved tea product in Finder and download the strategy brief for both pack sizes, verified USD/kg values and research priorities. See [case notes](docs/MARKET_FINDER.md). The supply disruption simulator remains available.

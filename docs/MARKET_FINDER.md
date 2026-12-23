@@ -37,3 +37,20 @@ The shared chart component was exercised in a browser harness at both speeds. St
 The schematic shows the chosen exporter (E) and two markets (A and B). Pin positions are approximate regional anchors. Curves represent positive importer-reported values for the selected origin and period. They carry no information about ports, transit countries, transport modes or route lengths. For unknown or zero flows see the comparison table. No external map service or additional API request is needed.
 
 The exporter share, largest named supplier share and combined share of the three largest named suppliers use the same positive World import denominator. Each supplier must have observations for the full chosen window. The top-three metric is unknown when fewer than three qualify. The three bars overlap. They measure concentration by value and do not predict supply disruptions. CSV columns top_supplier_share_pct and top_three_share_pct use a 0 to 100 percentage scale. Both are derived from the ranked values in the same extract.
+
+## Indian Tea: Implications for an Assam Producer
+
+The worked example compares 2025 annual imports of black and partly fermented tea. It uses India-wide data and cannot establish Assam origin. The fixed benchmark is separate from the selected HS code and period used for the detailed analysis and disruption simulator. Blank retail notes are omitted.
+
+| HS / immediate pack | Market | India share | From India (USD/kg) | World (USD/kg) |
+| --- | --- | ---: | ---: | ---: |
+| 090230 up to 3 kg | China | 0.75% | 10.92 | Unknown |
+| 090230 up to 3 kg | Singapore | 9.22% | 6.87 | Unknown |
+| 090240 over 3 kg | China | 33.22% | 3.05 | Unknown |
+| 090240 over 3 kg | Singapore | 9.82% | 2.64 | 4.71 |
+
+Investigate Singapore first for smaller packs and China first for larger packs, based on India's relative share. Profitability is untested. Singapore may re-export imported goods. Check local sell-through with distributors before inferring domestic demand. See [Singapore Department of Statistics](https://www.singstat.gov.sg/find-data/explore-data-themes/trade-investment/merchandise-trade/our-data-explained).
+
+The [UN Comtrade 2025 extract](https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156,702&period=2025&cmdCode=090230,090240&flowCode=M) was checked on 23 December 2026. Divide total primaryValue by total netWgt in kg for the same importer, partner, product and periods. Require positive net weight and isNetWgtEstimated explicitly false throughout. No alternate quantity or gross weight substitution. Averages reflect product mix and cannot establish shelf prices or margins.
+
+**Origin footnote.** [UN Comtrade](https://uncomtrade.org/docs/taiwan-province-of-china-trade-data/) records Taiwan, Province of China under 490 (Other Asia, nes) separately from China. Other unspecified Asian territories may also appear there. Keep the category in reported-origin HHI and outside named supplier lists. Do not attribute its entire value to Taiwan.

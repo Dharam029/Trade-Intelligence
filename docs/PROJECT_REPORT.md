@@ -2,13 +2,22 @@
 
 23 December 2026 · India, China and ASEAN · Merchandise trade in current US dollars
 
-## Export Strategy Report and Assam tea case
+## Indian Tea: Implications for an Assam Producer
 
-Market Opportunity Finder generates a printable HTML brief in the selected language. It includes two charts, current and previous import figures, coverage, concentration, a hypothetical disruption and optional confirmed shipment costs. It works from the displayed data without another API request.
+The worked example compares 2025 annual imports of black and partly fermented tea. It uses India-wide data and cannot establish Assam origin. The fixed benchmark is separate from the selected HS code and period used for the detailed analysis and disruption simulator. Blank retail notes are omitted.
 
-For HS 090230 in 2025, China reported $25.88 million of imports from all origins versus Singapore's $18.79 million. India's shares were 0.75% and 9.22% respectively. The difference warrants checking retail positioning and distributor requirements in both markets. Neither statistic measures demand for Assam tea specifically. No verified local retail observations were supplied.
+| HS / immediate pack | Market | India share | From India (USD/kg) | World (USD/kg) |
+| --- | --- | ---: | ---: | ---: |
+| 090230 up to 3 kg | China | 0.75% | 10.92 | Unknown |
+| 090230 up to 3 kg | Singapore | 9.22% | 6.87 | Unknown |
+| 090240 over 3 kg | China | 33.22% | 3.05 | Unknown |
+| 090240 over 3 kg | Singapore | 9.82% | 2.64 | 4.71 |
 
-At a hypothetical 25% reduction in purchases from India, the exposed values are $48,587.00 for China and $433,169.39 for Singapore. The saved extracts support top-three named supplier shares but omit the full distribution needed for HHI. The sample brief links to each annual UN Comtrade request.
+Investigate Singapore first for smaller packs and China first for larger packs, based on India's relative share. Profitability is untested. Singapore may re-export imported goods. Check local sell-through with distributors before inferring domestic demand. See [Singapore Department of Statistics](https://www.singstat.gov.sg/find-data/explore-data-themes/trade-investment/merchandise-trade/our-data-explained).
+
+The [UN Comtrade 2025 extract](https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156,702&period=2025&cmdCode=090230,090240&flowCode=M) was checked on 23 December 2026. Divide total primaryValue by total netWgt in kg for the same importer, partner, product and periods. Require positive net weight and isNetWgtEstimated explicitly false throughout. No alternate quantity or gross weight substitution. Averages reflect product mix and cannot establish shelf prices or margins.
+
+**Origin footnote.** [UN Comtrade](https://uncomtrade.org/docs/taiwan-province-of-china-trade-data/) records Taiwan, Province of China under 490 (Other Asia, nes) separately from China. Other unspecified Asian territories may also appear there. Keep the category in reported-origin HHI and outside named supplier lists. Do not attribute its entire value to Taiwan.
 
 ## Market Entry & Landed Cost
 
@@ -41,7 +50,7 @@ India reported $16.58 billion in imports under HS 854231 in 2025. China accounte
 
 UN Comtrade reported both years under HS 2022 (H6). The saved extract includes World and all returned origins. Their sums reconcile to World within one cent each year. Release dates remain unknown in the saved extract. Source links appear below.
 
-The largest 2025 category was Other Asia, nes ($5.93B). The index treats this group as one origin, which can overstate country concentration. China was the largest individually named foreign supplier. A lower index alone cannot establish that the supply chain became more resilient.
+The largest 2025 category was Other Asia, nes ($5.93B). The index treats this group as one origin, which can overstate country concentration. A lower index alone cannot establish that the supply chain became more resilient.
 
 ## Two-minute demonstration
 
@@ -60,7 +69,7 @@ Supply Chain Intelligence adds a seventh page using the same Streamlit app, prod
 
 ## Verification and limits
 
-99 Python tests and five JavaScript motion tests passed. Streamlit tests covered scenario changes in all three languages, a partial real API excerpt, missing observations and simulated rate limiting. The source responses were checked independently. The local browser connection timed out, so full visual and mobile rendering and animation playback were not verified. Live end-to-end subscription requests and actual rate-limit timing remain unverified. The strategy brief was checked through automated tests. Printed pagination remains unverified.
+99 Python tests and five JavaScript motion tests passed. Streamlit tests covered scenario changes in all three languages, a partial real API excerpt, missing observations and simulated rate limiting. The source responses were checked independently. The earlier release check covered eight pages on desktop and mobile. Live end-to-end subscription requests and actual rate-limit timing remain unverified. The strategy brief was checked through automated tests. Printed pagination remains unverified.
 
 ## Sources
 
