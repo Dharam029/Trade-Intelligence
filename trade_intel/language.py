@@ -167,3 +167,14 @@ WORDS.update(
         ),
     }
 )
+
+WORDS.update({
+    "Supply Chain Intelligence":("供应链分析","供應鏈分析"),
+    "Rep. of Korea":("韩国","韓國"),
+    "Other Asia, nes":("亚洲其他未列明地区","亞洲其他未列明地區"),
+    "Japan":("日本","日本"),
+    "Mexico":("墨西哥","墨西哥"),
+})
+WORDS.update({"Release date":("发布日期","發布日期"),"Download CSV":("下载 CSV","下載 CSV")})
+
+WORDS.update({"Market Entry & Landed Cost":("市场准入与到岸成本","市場准入與到岸成本")})

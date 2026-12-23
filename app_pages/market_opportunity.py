@@ -28,6 +28,7 @@ from trade_intel.market import (
 from trade_intel.ranking import classified_batch
 from trade_intel.ranking_ui import explorer, product_search
 from trade_intel.routes import render_routes
+from trade_intel.strategy import report_controls
 from trade_intel.ui_state import cached_product, get_effective_api_key, release_details
 
 
@@ -295,6 +296,7 @@ def show():
         try:
             batches = live_data(markets, hs, (*current, *prior), mode)
         except ComtradeError as exc:
+            state.pop('finder_query', None)
             st.error(
                 tr(
                     "The comparison could not be retrieved. No estimates were substituted.",
@@ -488,5 +490,6 @@ def render_details(markets, exporter, hs, kind, current, prior, source, saved, b
         on_click="ignore",
     )
 
+    report_controls(results, batches, exporter, hs, kind, current, prior, source)
 
 show()

@@ -21,6 +21,11 @@ TEA = json.loads((ROOT / "tea_snapshot.json").read_text(encoding="utf-8-sig"))
 TEA_CODES = ("090230", "090240")
 
 
+def named(code, importer):
+    """Keep grouped origins in World and HHI, never in named rankings."""
+    return code in SUPPLIERS and code not in (0, importer, 490, 492, 536, 830, 849)
+
+
 def window(kind, year, month=1, today=None):
     today = today or date.today()
     if year < MIN_YEAR or year > today.year:
@@ -106,9 +111,9 @@ def market_metrics(batches, markets, exporter, current, previous):
 
         world, origin = total(now, 0), total(now, exporter)
         base, prior_origin = total(prior, 0), total(prior, exporter)
-        candidates = set().union(*(r.keys() for r in now)).intersection(SUPPLIERS) - {
-            market,
-            0,
+        candidates = {
+            code for code in set().union(*(r.keys() for r in now))
+            if named(code, market)
         }
         eligible = [(c, total(now, c)) for c in candidates]
         ranked = sorted(

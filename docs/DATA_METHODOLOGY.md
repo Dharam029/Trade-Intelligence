@@ -89,3 +89,27 @@ When running in **Offline Demo Mode**, the dashboard loads `tests/fixtures/sampl
 ## Market Opportunity Finder
 
 Use the importing economy's World and origin series for one HS6 product. Missing values invalidate only dependent aggregates. Calculate both growth rates against identical year-earlier periods. Keep the Finder's strict YTD rule separate from partial subtotals on the corridor pages. See [sources and example](MARKET_FINDER.md).
+
+## Supplier exposure and product ranking
+
+Finder ranks eligible destinations using HS 2022 only and shows unavailable metrics separately. Growth compares World imports with the same period one year earlier. The exporter share is imports from that origin divided by World imports. Changing the sort metric changes the order without combining metrics into a score.
+
+Supply Chain Intelligence uses the importing economy's current USD import values. The two windows are a completed calendar year and its predecessor, a month and the same month last year, or January through the chosen month in each year. The first selectable year is 2022. A comparison year without H6 data stays unknown. Monthly data can be provisional. Missing values, absent rows and failed requests never become zeros. For each origin, the coverage fraction counts observed values over required periods. A total requires every period. A zero World total makes shares undefined.
+
+For origin i, share = 100 × imports from i / World imports. Change in percentage points = current share minus prior share. HHI is the sum of squared percentage shares (0 to 10,000). It covers reported origin categories, including own-origin entries and residual groups. World is the denominator only. Grouping several suppliers can inflate concentration. The chart and hypothetical choices exclude the importer, residual categories and codes outside the supplier reference list. The table retains these entries and prior-only origins.
+
+Each period must reconcile to World within USD 0.001 per record to allow for source rounding. HHI is withheld when an edition is excluded, values are missing, or a supplier has gaps within a multi-month window. This conservative test can leave YTD HHI unknown even if each month reconciles. Values can be revised. Reconciliation cannot establish that every shipment was observed.
+
+For a user-selected reduction r percent, affected USD = supplier imports × r / 100. Divide by original World imports and multiply by 100 for baseline exposure. Prices and all other origins remain fixed. No substitution, capacity, downtime or price response is modelled. Other observed suppliers are research leads only. Maps show trading relationships, never physical itineraries.
+
+## Phase 3 planning assumptions
+
+The calculator uses decimal arithmetic in USD. The assumed customs base is units times unit product cost plus shipment freight and insurance. Duty equals this base times the entered percentage divided by 100. Add the base, duty and other fees including nonrecoverable taxes, then divide by positive whole units for landed cost per unit. With no selling costs, this is the model break-even price. Gross margin percent equals 100 times (net unit price minus landed unit cost) divided by net unit price. A zero or missing price leaves margin undefined. Missing costs propagate to dependent outputs. Display rounding does not feed back into calculations.
+
+The model excludes exchange rates, specific duties, quotas, recoverable tax financing, overhead and distribution expenses. Actual customs valuation may differ. Verify both national tariff lines, origin qualifications, taxes and effective dates independently. CSV confirmation records user acknowledgement only. All inputs are hypothetical and isolated from UN Comtrade records.
+
+## Strategy brief
+
+The HTML brief reuses the current and preceding Finder windows. World import bars scale to the larger reported value. Exporter shares use a 100% scale. The top-three measure divides the three largest eligible named origins by World imports. HHI needs full, reconciled origin records for every selected period. Selected tea extracts and ranking-only records cannot establish HHI. Reporter publication dates can be unknown even where trade values exist.
+
+The hypothetical reduction applies to imports from the chosen exporter in each destination. It assumes unchanged prices and no replacement. Cost inputs are optional, user-confirmed shipment assumptions and have no implied historical date. Matching origin, code and destination pair does not establish preferential eligibility. Retail notes are unverified text and never enter calculations. A national customs aggregate cannot identify Assam-specific exports or shelf prices.

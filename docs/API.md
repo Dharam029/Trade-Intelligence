@@ -28,3 +28,9 @@ Compare non-null primaryValue for each flow with the downloaded CSV. Reverse rep
 ## Market Opportunity Finder
 
 The Finder queries a single reporter and period with cmdCode equal to a six-digit HS string and flowCode=M. Omit partnerCode to request World and every supplier together. Use the same frequency for both markets and their year-earlier baselines. The availability service supplies lastReleased where present. Never infer product coverage from a release alone. See [sources and example](MARKET_FINDER.md).
+
+## HS 2022 product views
+
+Finder rankings and Supply Chain Intelligence share the product autocomplete. Supply Chain Intelligence reuses fetch_market_imports and cached_product for one importer, product and period at a time, omitting partnerCode to return all origins plus World. It validates H6, importer, period, frequency, M, HS6, second partner 0, C00 and transport 0. Duplicate origins fail the period. A persistent 429 stops the remaining requests. An ordinary failure leaves the period unknown. Availability release dates are separate from retrieval dates.
+
+The saved extract in trade_intel/electronics.json preserves partnerCode and primaryValue from the [2024 response](https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2024&cmdCode=854231&flowCode=M) and [2025 response](https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&cmdCode=854231&flowCode=M), retrieved 23 December 2026. The fixture india_processors_excerpt.json retains only World, China and Other Asia, nes from 2025 for incomplete-coverage testing.

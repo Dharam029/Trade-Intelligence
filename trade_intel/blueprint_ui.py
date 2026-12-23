@@ -66,6 +66,9 @@ _BLUEPRINT_CSS = """
 
 .bp-actions {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
@@ -552,6 +555,13 @@ _BLUEPRINT_CSS = """
   display: block;
 }
 
+@media (max-width: 560px) {
+  .bp-actions .bp-pill { white-space: normal; height: auto; min-height: 30px; overflow-wrap: anywhere; }
+  .bp-funnel { height: auto; min-height: 150px; }
+  .bp-funnel-meta { padding: 0 2px 10px; text-align: center; }
+  .bp-funnel-label { white-space: normal; overflow-wrap: anywhere; }
+  .bp-funnel-num { font-size: clamp(10px, 2.9vw, 14px); overflow-wrap: anywhere; }
+}
 @media (prefers-reduced-motion: reduce) {
   .bp-layer { display: none !important; }
   .bp-panel[data-bp-state="pending"] .bp-content,

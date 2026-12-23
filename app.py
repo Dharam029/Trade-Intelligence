@@ -82,6 +82,18 @@ pages = [
         url_path="market_opportunity",
     ),
     st.Page(
+        "app_pages/supply_chain.py",
+        title=t("Supply Chain Intelligence"),
+        icon=":material/hub:",
+        url_path="supply_chain",
+    ),
+    st.Page(
+        "app_pages/landed_cost.py",
+        title=t("Market Entry & Landed Cost"),
+        icon=":material/calculate:",
+        url_path="landed_cost",
+    ),
+    st.Page(
         "app_pages/methodology.py",
         title=t("Methodology"),
         icon=":material/menu_book:",
@@ -276,11 +288,12 @@ with st.container(horizontal=True, vertical_alignment="center"):
                 key="global_refresh_btn",
             ):
                 clear_live_caches()
+                st.session_state.pop('supply_result', None)
                 st.toast(
                     "Live cache cleared — reloading data.", icon=":material/refresh:"
                 )
 
-if page.url_path == "market_opportunity":
+if page.url_path in ("market_opportunity", "supply_chain", "landed_cost"):
     for k in list(st.session_state):
         if k in ("reporter_bloc", "partner_bloc", "frequency") or k.startswith(
             ("monthly_", "annual_", "through_")
